@@ -31,6 +31,10 @@
 </header>
 <main>
     <h1>فرم ثبت‌نام ورزشکاران</h1>
+<div class="contact-success-message" role="status" aria-live="polite" hidden>
+    <strong>اطلاعات شما با موفقیت ثبت شد!</strong>
+    <p>این ثبت‌نام نمایشی است و اطلاعات به سرور ارسال نشده‌اند</p>
+</div>
 
     <form class="register-form">
 
@@ -68,7 +72,7 @@
     <label for="description">توضیحات تکمیلی:</label>
 <textarea id="description" rows="4" placeholder="در صورت نیاز توضیحات خود را بنویسید"></textarea>
 
-    <button type="button">ثبت اطلاعات (نمایشی)</button>
+   <button type="submit">ثبت اطلاعات (نمایشی)</button>
 
 </form>
    
@@ -84,5 +88,25 @@
     <a href="#">واتساپ</a>
 </div>
 </footer>
+<script>
+const registerForm = document.querySelector(".register-form");
+const registerSuccessMessage = document.querySelector(".contact-success-message");
+
+let registerMessageTimer;
+
+registerForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    registerSuccessMessage.hidden = false;
+
+    registerForm.reset();
+
+    clearTimeout(registerMessageTimer);
+
+    registerMessageTimer = setTimeout(function() {
+        registerSuccessMessage.hidden = true;
+    }, 5000);
+});
+</script>
 </body>
 </html>

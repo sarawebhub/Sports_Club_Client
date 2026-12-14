@@ -36,27 +36,31 @@
 
     <p class="contact-intro">
         برای دریافت اطلاعات بیشتر درباره کلاس‌ها و ثبت‌نام،
-        از راه‌های ارتباطی زیر با باشگاه در تماس باشید.
+        از راه‌های ارتباطی زیر با باشگاه در تماس باشید
     </p>
 
     <div class="contact-container">
 
         <section class="contact-card">
             <h2>شماره تماس</h2>
-            <p>به‌زودی اعلام می‌شود.</p>
+            <p>به‌زودی اعلام می‌شود</p>
         </section>
 
         <section class="contact-card">
             <h2>شبکه‌های اجتماعی</h2>
-            <p>صفحات اجتماعی باشگاه در نسخه نهایی معرفی خواهند شد.</p>
+            <p>صفحات اجتماعی باشگاه در نسخه نهایی معرفی خواهند شد</p>
         </section>
 
     </div>
 
     <section class="contact-form-section">
         <h2>ارسال پیام</h2>
-        <p>برای ارتباط با باشگاه، فرم زیر را تکمیل کنید.</p>
+        <p>برای ارتباط با باشگاه، فرم زیر را تکمیل کنید</p>
 
+        <div class="contact-success-message" role="status" aria-live="polite" hidden>
+    <strong>درخواست شما ثبت شد!</strong>
+    <p>این یک پیام نمایشی است؛ اطلاعات به سرور ارسال نشده‌اند</p>
+</div>
         <form class="contact-form">
 
             <label for="name">نام و نام خانوادگی:</label>
@@ -71,7 +75,7 @@
             <label for="message">متن پیام:</label>
             <textarea id="message" name="message" rows="4" required></textarea>
 
-            <button type="button">ارسال پیام (نمایشی)</button>
+            <button type="submit">ارسال پیام (نمایشی)</button>
 
         </form>
     </section>
@@ -79,8 +83,28 @@
 </main>
 <footer>
     <p>باشگاه ورزشی پیمان | با قدرت شروع کن، با افتخار بدرخش!</p>
-    <p>شماره تماس: به‌زودی اعلام می‌شود.</p>
-    <p>تمامی حقوق محفوظ است.</p>
+    <p>شماره تماس: به‌زودی اعلام می‌شود</p>
+    <p>تمامی حقوق محفوظ است</p>
 </footer>
+<script>
+const contactForm = document.querySelector(".contact-form");
+const successMessage = document.querySelector(".contact-success-message");
+
+let messageTimer;
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    successMessage.hidden = false;
+
+    contactForm.reset();
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(function() {
+        successMessage.hidden = true;
+    }, 5000);
+});
+</script>
 </body>
 </html>
