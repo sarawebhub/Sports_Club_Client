@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | Peyman Sports Club</title>
+<meta name="description" content="Register for volleyball and basketball classes at Peyman Sports Club for children, teenagers, and adults.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+   <div class="brand">
+    <a href="index.html">
+       <img src="../images/logo-optimized.webp" alt="Peyman Sports Club Logo">
+</a>
+</div>
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li><a href="schedule.html">Schedule & Fees</a></li>
+        <li><a href="coaches.html">Coaches</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="../about.html">فارسی</a></li>
+        </ul>
+    </nav>
+
+    <a href="register.html" class="header-button">ثبت‌نام</a>
+</header>
+<main>
+   <h1>Athlete Registration Form</h1>
+<div class="contact-success-message" role="status" aria-live="polite" hidden>
+    <strong>Your information has been successfully submitted!</strong>
+    <p>This is a demo registration; the information has not been sent to a server.</p>
+</div>
+
+<form class="register-form">
+
+    <label for="full-name">Full Name:</label>
+    <input id="full-name" type="text" placeholder="Enter your full name" required>
+
+    <label for="birth-date">Date of Birth:</label>
+    <input id="birth-date" type="date" required>
+
+    <label for="phone">Mobile Number:</label>
+    <input id="phone" type="tel" placeholder="e.g. 09123456789" required>
+
+    <label for="sport">Sport:</label>
+    <select id="sport" required>
+        <option value="">Select a sport</option>
+        <option>Volleyball</option>
+        <option>Basketball</option>
+    </select>
+
+   <label for="age-group">Age Group:</label>
+<select id="age-group" required>
+    <option value="">Select an age group</option>
+    <option>Children</option>
+    <option>Teenagers</option>
+    <option>Adults</option>
+</select>
+
+<label for="gender">Gender:</label>
+<select id="gender" required>
+    <option value="">Select</option>
+    <option>Female</option>
+    <option>Male</option>
+</select>
+
+<label for="description">Additional Information:</label>
+<textarea id="description" rows="4" placeholder="Enter any additional information if needed"></textarea>
+
+<button type="submit">Submit Information (Demo)</button>
+</form>
+   
+</main>
+<footer>
+    <h2>Contact Information</h2>
+<p>Phone: Demo Information</p>
+<p>Location: Demo Information</p>
+
+<div class="social-links">
+    <a href="#">Instagram</a>
+    <a href="#">Telegram</a>
+    <a href="#">WhatsApp</a>
+</div>
+</footer>
+<script>
+const registerForm = document.querySelector(".register-form");
+const registerSuccessMessage = document.querySelector(".contact-success-message");
+
+let registerMessageTimer;
+
+registerForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    registerSuccessMessage.hidden = false;
+
+    registerForm.reset();
+
+    clearTimeout(registerMessageTimer);
+
+    registerMessageTimer = setTimeout(function() {
+        registerSuccessMessage.hidden = true;
+    }, 5000);
+});
+</script>
+</body>
+</html>

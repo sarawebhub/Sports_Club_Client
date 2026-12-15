@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Peyman Sports Club</title>
+<meta name="description" content="Find contact information and ways to get in touch with Peyman Sports Club to learn more about volleyball and basketball classes.">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="brand">
+    <a href="index.html">
+      <img src="../images/logo-optimized.webp" alt="Peyman Sports Club Logo">
+</a>
+</div>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li><a href="schedule.html">Schedule & Fees</a></li>
+        <li><a href="coaches.html">Coaches</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="../about.html">فارسی</a></li>
+        </ul>
+    </nav>
+
+    <a href="register.html" class="header-button">Register</a>
+</header>
+<main class="contact-main">
+
+    <h1>Contact Us</h1>
+
+    <p class="contact-intro">
+        For more information about our classes and registration,
+        please contact the club using the details below.
+    </p>
+
+    <div class="contact-container">
+
+        <section class="contact-card">
+           <h2>Phone Number</h2>
+<p>To Be Announced</p>
+</section>
+
+<section class="contact-card">
+    <h2>Social Media</h2>
+    <p>The club's social media pages will be introduced in the final version.</p>
+</section>
+
+</div>
+
+<section class="contact-form-section">
+    <h2>Send a Message</h2>
+    <p>To contact the club, please fill out the form below.</p>
+        <div class="contact-success-message" role="status" aria-live="polite" hidden>
+    <strong>Your Request Has Been Submitted!</strong>
+<p>This is a demo message; the information has not been sent to a server.</p>
+</div>
+<form class="contact-form">
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="phone">Mobile Number:</label>
+    <input type="tel" id="phone" name="phone" required>
+
+    <label for="subject">Subject:</label>
+    <input type="text" id="subject" name="subject">
+
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" rows="4" required></textarea>
+
+    <button type="submit">Send Message (Demo)</button>
+
+</form>
+</section>
+
+</main>
+<footer>
+    <p>Peyman Sports Club | Start Strong, Shine with Pride!</p>
+    <p>Phone: To Be Announced</p>
+    <p>All Rights Reserved</p>
+</footer>
+<script>
+const contactForm = document.querySelector(".contact-form");
+const successMessage = document.querySelector(".contact-success-message");
+
+let messageTimer;
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    successMessage.hidden = false;
+
+    contactForm.reset();
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(function() {
+        successMessage.hidden = true;
+    }, 5000);
+});
+</script>
+</body>
+</html>
