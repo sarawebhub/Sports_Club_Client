@@ -1314,5 +1314,12 @@ nav a {
     overflow: visible;
 }
 
-
+.language-switch {
+    color: #fca311;
+    border: 1px solid #fca311;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: inline-block;
+}
 
